@@ -83,15 +83,7 @@ public class RedditController {
                 .orElse(ResponseEntity.notFound().build());
     }
 
-    @CrossOrigin(origins = "http://localhost:5173", allowCredentials = "true")
-    @PostMapping("/saved")
-    public ResponseEntity<List<Optional<RedditPost>>> getUserSaved(@RequestBody SavedRequest request)throws Exception {
-        String username = request.getUsername();
-        String after = request.getAfter();
-        List<Optional<RedditPost>> posts = redditClientService.getUserSaved(username, after);
-        return ResponseEntity.ok(posts);
 
-    }
     @CrossOrigin(origins = "http://localhost:5173", allowCredentials = "true")
     @PostMapping("/status")
     public ResponseEntity<SavedPageResponse> fetchUserSaved(@RequestBody SavedRequest request)throws Exception {
