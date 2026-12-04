@@ -37,48 +37,10 @@ public class RedditController {
         this.userDetailsService = userDetailsService;
     }
 
-
     @GetMapping("/info")
     public Map<String, Object> userInfo(OAuth2AuthenticationToken authentication) {
         // Return the user's attributes as a map
         return authentication.getPrincipal().getAttributes();
-    }
-
-    @CrossOrigin(origins = "http://localhost:5173", allowCredentials = "true")
-    @GetMapping("/me/{redditUsername}")
-    public ResponseEntity<String> getUserInfo(@RequestHeader("Authorization") String authHeader, @PathVariable String redditUsername) {
-        // TODO: extract email from jwt then pass it to service to get Reddit username and than
-        // we can get other infos
-        if(authHeader == null || !authHeader.startsWith("Bearer ")) {
-            return ResponseEntity.status(HttpStatus.UNAUTHORIZED).body("Missing auth token");
-        }
-        String jwt = authHeader.substring(7);
-        try {
-            String userJson = redditClientService.getUserInfo(jwt, redditUsername);
-            return ResponseEntity.ok(userJson);
-        } catch (Exception e) {
-            e.printStackTrace();
-            return ResponseEntity.internalServerError().build();
-        }
-    }
-    @CrossOrigin(origins = "http://localhost:5173", allowCredentials = "true")
-    @GetMapping("/me")
-    public ResponseEntity<?> getUserInfo(@RequestHeader("Authorization") String authHeader) {
-        // TODO: extract email from jwt then pass it to service to get Reddit username and than
-        // we can get other infos
-        if(authHeader == null || !authHeader.startsWith("Bearer ")) {
-            return ResponseEntity.status(HttpStatus.UNAUTHORIZED).body("Missing auth token");
-        }
-        String jwt = authHeader.substring(7);
-        final String userEmail = jwtService.extractUsername(jwt);
-        UserTest user = (UserTest) this.userDetailsService.loadUserByUsername(userEmail);
-        List<User> redditUsers = new ArrayList<User>();
-        Set<RedditAccount> userRedditAccounts = user.getRedditAccounts();
-        for(RedditAccount account: userRedditAccounts){
-            User redditUser = new User(account.getRedditUsername(), account.getId());
-            redditUsers.add(redditUser);
-        }
-        return ResponseEntity.ok(redditUsers);
     }
 
     @CrossOrigin(origins = "http://localhost:5173", allowCredentials = "true")
