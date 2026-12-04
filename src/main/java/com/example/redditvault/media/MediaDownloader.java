@@ -1,4 +1,4 @@
-package com.example.redditvault.client;
+package com.example.redditvault.media;
 
 import com.example.redditvault.client.dto.RedditSavedItem;
 
