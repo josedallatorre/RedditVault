@@ -21,6 +21,15 @@ public class RedditPostService {
         return postRepository.findAll();
     }
 
+    public List<Optional<RedditPost>> getUserPosts(String redditUsername){
+        return postRepository.findPostsByRedditUsername(redditUsername)
+                .stream()
+                .filter(Optional::isPresent)
+                .filter(post -> post.get().getRedditUsername().equals(redditUsername))
+                .toList()
+                ;
+    }
+
     public void addNewPost(RedditPost post) {
         Optional<RedditPost> postOptional =  postRepository.findPostByAuthor(post.getAuthor());
         if (postOptional.isPresent()) {

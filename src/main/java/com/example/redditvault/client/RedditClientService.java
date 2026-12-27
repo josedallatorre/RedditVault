@@ -2,6 +2,8 @@ package com.example.redditvault.client;
 
 import com.example.redditvault.JwtService;
 import com.example.redditvault.client.dto.*;
+import com.example.redditvault.media.DownloaderRegistry;
+import com.example.redditvault.media.MediaExtractorRegistry;
 import com.example.redditvault.redditAccount.RedditAccountRepository;
 import com.example.redditvault.redditAccount.RedditAccountService;
 import com.example.redditvault.redditAuthentication.RedditStateCodeRepository;
@@ -68,14 +70,14 @@ public class RedditClientService {
         this.userDetailsService = userDetailsService;
     }
 
+    //TODO: wrap this inside a service. It shouldn't be allowed to access directly the db
     public String getAccessToken(String redditUsername) {
         return redditTokenRepository.findByRedditUsername(redditUsername)
                 .map(RedditToken::getAccessToken)
                 .orElseThrow(() -> new RuntimeException("User not authorized"));
     }
 
-
-
+    //TODO: wrap this inside a service. It shouldn't be allowed to access directly the db
     private String getAccessTokenfromJWT(String jwt, String redditUsername) {
         // TODO: control that redditUsername is in list of redditAccount of the User
         final String userEmail = jwtService.extractUsername(jwt);
@@ -321,7 +323,7 @@ public class RedditClientService {
 
 
 
-    public List<Optional<RedditPost>> getUserSaved(String username, String after) throws Exception {
+    public List<Optional<RedditPost>> getUserSaved(String username) throws Exception {
         List<Optional<RedditPost>> postOptional = redditPostRepository.findPostsByRedditUsername(username);
         if (postOptional.isEmpty()) {
             throw new IllegalStateException("The user didn't save any posts");

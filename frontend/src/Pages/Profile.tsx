@@ -43,7 +43,7 @@ function Profile() {
     }
      */
     if(redditUsername){
-    fetch("http://localhost:8080/api/v1/redditclient/me/"+redditUsername, {
+    fetch("http://localhost:8080/api/v1/redditaccount/me/"+redditUsername, {
       credentials: "include",
       method: "GET",
       headers: {
@@ -63,7 +63,7 @@ function Profile() {
         .finally(() => setLoading(false));
 
     }else{
-      fetch("http://localhost:8080/api/v1/redditclient/me", {
+      fetch("http://localhost:8080/api/v1/redditaccount/me", {
         credentials: "include",
         method: "GET",
         headers: {
