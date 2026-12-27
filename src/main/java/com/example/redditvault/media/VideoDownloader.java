@@ -1,11 +1,11 @@
-package com.example.redditvault.client;
+package com.example.redditvault.media;
 
 import com.example.redditvault.client.dto.RedditSavedItem;
 import com.example.redditvault.utils.DownloadUtils;
 
 import java.io.IOException;
 
-public class VideoDownloader implements MediaDownloader{
+public class VideoDownloader implements MediaDownloader {
     @Override
     public boolean supports(RedditSavedItem post){
         return post.getUrl_overridden_by_dest().startsWith("https://v.redd.it/");
